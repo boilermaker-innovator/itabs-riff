@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>iTabs Demo for Juliette</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .demo-section {
+            background: #f5f5f5;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        .itabs-trigger {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            margin-left: 10px;
+            border: none;
+        }
+        
+        .itabs-trigger:hover {
+            background: #0056b3;
+        }
+        
+        .itabs-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .itabs-popup.active {
+            display: block;
+        }
+        
+        .itabs-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+        
+        .itabs-overlay.active {
+            display: block;
+        }
+        
+        .itabs-close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+            line-height: 20px;
+        }
+        
+        .itabs-content h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        
+        .itabs-content h3 {
+            color: #333;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        
+        .itabs-content p {
+            margin: 10px 0;
+        }
+        
+        .problem-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        
+        .solution-box {
+            background: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Jon's iTabs Project</h1>
+    
+    <div class="demo-section">
+        <h2>Hi Juliette - Click the blue [i] to see exactly what iTabs does:</h2>
+        
+        <p style="font-size: 20px; margin: 30px 0;">
+            <strong>What is iTabs?</strong>
+            <button class="itabs-trigger" onclick="showItabs()">i</button>
+        </p>
+        
+        <p style="color: #666; font-style: italic;">
+            This is a working demo. When you click that button, you'll experience what every user experiences with iTabs.
+        </p>
+    </div>
+
+    <!-- iTabs Overlay -->
+    <div class="itabs-overlay" id="overlay" onclick="hideItabs()"></div>
+    
+    <!-- iTabs Popup -->
+    <div class="itabs-popup" id="itabsPopup">
+        <span class="itabs-close" onclick="hideItabs()">&times;</span>
+        
+        <div class="itabs-content">
+            <h2>What is iTabs?</h2>
+            <p><strong>Information tabs that make complex things instantly clear.</strong></p>
+            
+            <div class="problem-box">
+                <h3>The Problem:</h3>
+                <p>• Too much text - nobody reads it<br>
+                • People scroll past things they don't understand<br>
+                • Important stuff gets ignored because it's confusing</p>
+            </div>
+            
+            <div class="solution-box">
+                <h3>The iTabs Solution:</h3>
+                <p>Click [i] → Understand it in 30 seconds → Take action</p>
+            </div>
+            
+            <h3>Real Example - GoFundMe:</h3>
+            <p><strong>Without iTabs:</strong> 2,000 word wall of text. People don't read it. Don't donate.</p>
+            <p><strong>With iTabs:</strong> Click [i] next to campaign title. See the story clearly. Understand where money goes. Feel connected. Donate.</p>
+            
+            <h3>Who I Am:</h3>
+            <p>Jon Gwynne - Factory worker (boilermaker) with big ideas. Not a tech guy, but I see problems clearly.</p>
+            
+            <h3>Why I'm at Riff for 3 Months:</h3>
+            <p><strong>The Big Question:</strong> Can a factory worker build this with AI?</p>
+            <p><strong>What I'm Figuring Out:</strong><br>
+            • Build working MVP<br>
+            • Test with real crowdfunding campaigns<br>
+            • Prove this solves a real problem</p>
+            
+            <h3>What I Need:</h3>
+            <p>• Honest feedback - does this make sense?<br>
+            • Guidance - how do non-tech founders build tech?<br>
+            • Reality check - what am I missing?</p>
+        </div>
+    </div>
+
+    <script>
+        function showItabs() {
+            document.getElementById('overlay').classList.add('active');
+            document.getElementById('itabsPopup').classList.add('active');
+        }
+        
+        function hideItabs() {
+            document.getElementById('overlay').classList.remove('active');
+            document.getElementById('itabsPopup').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>
