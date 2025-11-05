@@ -1,193 +1,323 @@
-
 <!DOCTYPE html>
+
 <html>
 <head>
-    <title>iTabs Demo for Juliette</title>
+    <title>iTabs Demo - Jon's Visual Example</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+    
+    .demo-container {
+        max-width: 1000px;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .image-container {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .image-container img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    
+    .itabs-trigger {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #007bff;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 28px;
+        cursor: pointer;
+        border: 3px solid white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+    
+    .itabs-trigger:hover {
+        background: #0056b3;
+        transform: scale(1.1);
+    }
+    
+    .click-hint {
+        position: absolute;
+        top: 80px;
+        right: 20px;
+        background: rgba(0,0,0,0.8);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 6px;
+        font-size: 14px;
+        pointer-events: none;
+        z-index: 9;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+    }
+    
+    .itabs-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.7);
+        z-index: 999;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    .itabs-overlay.active {
+        display: block;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .itabs-popup {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+        max-width: 600px;
+        max-height: 80vh;
+        overflow-y: auto;
+        z-index: 1000;
+        animation: popIn 0.3s ease;
+    }
+    
+    @keyframes popIn {
+        from {
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0;
+        }
+        to {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+    }
+    
+    .itabs-popup.active {
+        display: block;
+    }
+    
+    .itabs-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 32px;
+        cursor: pointer;
+        color: #666;
+        line-height: 20px;
+        transition: color 0.2s;
+    }
+    
+    .itabs-close:hover {
+        color: #333;
+    }
+    
+    .itabs-content h2 {
+        color: #007bff;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+    
+    .itabs-content h3 {
+        color: #333;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        font-size: 18px;
+    }
+    
+    .itabs-content p {
+        margin: 10px 0;
+        line-height: 1.6;
+        color: #555;
+    }
+    
+    .problem-box {
+        background: #fff3cd;
+        padding: 20px;
+        border-left: 4px solid #ffc107;
+        margin: 20px 0;
+        border-radius: 4px;
+    }
+    
+    .solution-box {
+        background: #d4edda;
+        padding: 20px;
+        border-left: 4px solid #28a745;
+        margin: 20px 0;
+        border-radius: 4px;
+    }
+    
+    .problem-box h3,
+    .solution-box h3 {
+        margin-top: 0;
+    }
+    
+    .intro-text {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 18px;
+        color: #666;
+    }
+    
+    @media (max-width: 768px) {
+        .demo-container {
             padding: 20px;
-            line-height: 1.6;
-        }
-        
-        .demo-section {
-            background: #f5f5f5;
-            padding: 40px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-        
-        h1 {
-            color: #333;
-        }
-        
-        .itabs-trigger {
-            display: inline-block;
-            background: #007bff;
-            color: white;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 30px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 18px;
-            margin-left: 10px;
-            border: none;
-        }
-        
-        .itabs-trigger:hover {
-            background: #0056b3;
         }
         
         .itabs-popup {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-            max-width: 600px;
-            max-height: 80vh;
-            overflow-y: auto;
-            z-index: 1000;
+            padding: 25px;
+            max-width: 90%;
         }
         
-        .itabs-popup.active {
-            display: block;
+        .itabs-trigger {
+            width: 40px;
+            height: 40px;
+            font-size: 22px;
         }
         
-        .itabs-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 999;
+        .click-hint {
+            font-size: 12px;
+            top: 70px;
         }
-        
-        .itabs-overlay.active {
-            display: block;
-        }
-        
-        .itabs-close {
-            float: right;
-            font-size: 28px;
-            cursor: pointer;
-            color: #666;
-            line-height: 20px;
-        }
-        
-        .itabs-content h2 {
-            color: #007bff;
-            margin-top: 0;
-        }
-        
-        .itabs-content h3 {
-            color: #333;
-            margin-top: 20px;
-            font-size: 18px;
-        }
-        
-        .itabs-content p {
-            margin: 10px 0;
-        }
-        
-        .problem-box {
-            background: #fff3cd;
-            padding: 15px;
-            border-left: 4px solid #ffc107;
-            margin: 15px 0;
-        }
-        
-        .solution-box {
-            background: #d4edda;
-            padding: 15px;
-            border-left: 4px solid #28a745;
-            margin: 15px 0;
-        }
-    </style>
+    }
+</style>
+```
+
 </head>
 <body>
 
-    <h1>Jon's iTabs Project</h1>
+```
+<div class="demo-container">
+    <h1>iTabs Demo for Juliette</h1>
     
-    <div class="demo-section">
-        <h2>Hi Juliette - Click the blue [i] to see exactly what iTabs does:</h2>
+    <p class="intro-text">
+        This is what iTabs looks like in action. Click the blue [i] button to see how it works.
+    </p>
+    
+    <div class="image-container">
+        <img src="https://i.ibb.co/nsRb47Mm/IMG-3642.jpg" alt="iTabs Demo Image">
         
-        <p style="font-size: 20px; margin: 30px 0;">
-            <strong>What is iTabs?</strong>
-            <button class="itabs-trigger" onclick="showItabs()">i</button>
-        </p>
+        <div class="itabs-trigger" onclick="showItabs()">i</div>
         
-        <p style="color: #666; font-style: italic;">
-            This is a working demo. When you click that button, you'll experience what every user experiences with iTabs.
-        </p>
+        <div class="click-hint">Click on i for more...</div>
     </div>
+</div>
 
-    <!-- iTabs Overlay -->
-    <div class="itabs-overlay" id="overlay" onclick="hideItabs()"></div>
+<!-- iTabs Overlay -->
+<div class="itabs-overlay" id="overlay" onclick="hideItabs()"></div>
+
+<!-- iTabs Popup -->
+<div class="itabs-popup" id="itabsPopup">
+    <span class="itabs-close" onclick="hideItabs()">&times;</span>
     
-    <!-- iTabs Popup -->
-    <div class="itabs-popup" id="itabsPopup">
-        <span class="itabs-close" onclick="hideItabs()">&times;</span>
+    <div class="itabs-content">
+        <h2>What is iTabs?</h2>
+        <p><strong>Information tabs that make complex things instantly clear.</strong></p>
         
-        <div class="itabs-content">
-            <h2>What is iTabs?</h2>
-            <p><strong>Information tabs that make complex things instantly clear.</strong></p>
-            
-            <div class="problem-box">
-                <h3>The Problem:</h3>
-                <p>• Too much text - nobody reads it<br>
-                • People scroll past things they don't understand<br>
-                • Important stuff gets ignored because it's confusing</p>
-            </div>
-            
-            <div class="solution-box">
-                <h3>The iTabs Solution:</h3>
-                <p>Click [i] → Understand it in 30 seconds → Take action</p>
-            </div>
-            
-            <h3>Real Example - GoFundMe:</h3>
-            <p><strong>Without iTabs:</strong> 2,000 word wall of text. People don't read it. Don't donate.</p>
-            <p><strong>With iTabs:</strong> Click [i] next to campaign title. See the story clearly. Understand where money goes. Feel connected. Donate.</p>
-            
-            <h3>Who I Am:</h3>
-            <p>Jon Gwynne - Factory worker (boilermaker) with big ideas. Not a tech guy, but I see problems clearly.</p>
-            
-            <h3>Why I'm at Riff for 3 Months:</h3>
-            <p><strong>The Big Question:</strong> Can a factory worker build this with AI?</p>
-            <p><strong>What I'm Figuring Out:</strong><br>
-            • Build working MVP<br>
-            • Test with real crowdfunding campaigns<br>
-            • Prove this solves a real problem</p>
-            
-            <h3>What I Need:</h3>
-            <p>• Honest feedback - does this make sense?<br>
-            • Guidance - how do non-tech founders build tech?<br>
-            • Reality check - what am I missing?</p>
+        <div class="problem-box">
+            <h3>The Problem:</h3>
+            <p>• Too much text - nobody reads it<br>
+            • People scroll past things they don't understand<br>
+            • Important stuff gets ignored because it's confusing</p>
         </div>
-    </div>
-
-    <script>
-        function showItabs() {
-            document.getElementById('overlay').classList.add('active');
-            document.getElementById('itabsPopup').classList.add('active');
-        }
         
-        function hideItabs() {
-            document.getElementById('overlay').classList.remove('active');
-            document.getElementById('itabsPopup').classList.remove('active');
+        <div class="solution-box">
+            <h3>The iTabs Solution:</h3>
+            <p>Click [i] → Understand it in 30 seconds → Take action</p>
+        </div>
+        
+        <h3>Real Example - GoFundMe:</h3>
+        <p><strong>Without iTabs:</strong> 2,000 word wall of text. People don't read it. Don't donate.</p>
+        <p><strong>With iTabs:</strong> Click [i] next to campaign title. See the story clearly. Understand where money goes. Feel connected. Donate.</p>
+        
+        <h3>Who I Am:</h3>
+        <p>Jon Gwynne - Factory worker (boilermaker) with big ideas. Not a tech guy, but I see problems clearly.</p>
+        
+        <h3>Why I'm at Riff for 3 Months:</h3>
+        <p><strong>The Big Question:</strong> Can a factory worker build this with AI?</p>
+        <p><strong>What I'm Figuring Out:</strong><br>
+        • Build working MVP<br>
+        • Test with real crowdfunding campaigns<br>
+        • Prove this solves a real problem</p>
+        
+        <h3>What I Need:</h3>
+        <p>• Honest feedback - does this make sense?<br>
+        • Guidance - how do non-tech founders build tech?<br>
+        • Reality check - what am I missing?</p>
+    </div>
+</div>
+
+<script>
+    function showItabs() {
+        document.getElementById('overlay').classList.add('active');
+        document.getElementById('itabsPopup').classList.add('active');
+    }
+    
+    function hideItabs() {
+        document.getElementById('overlay').classList.remove('active');
+        document.getElementById('itabsPopup').classList.remove('active');
+    }
+    
+    // Close popup with Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            hideItabs();
         }
-    </script>
+    });
+</script>
+```
 
 </body>
 </html>
